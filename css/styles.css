@@ -1,0 +1,119 @@
+/* Estilos Globales */
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Diseño de las Tarjetas de Profesores */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 12px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12) !important;
+}
+
+.card-title {
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* Mejora del Navbar */
+.navbar {
+    background-color: #007bff !important; /* Azul profesional */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1rem 2rem;
+}
+
+.navbar-brand, .nav-link {
+    color: #ffffff !important; /* Texto blanco para que resalte */
+    font-weight: 600;
+    margin-right: 15px;
+}
+
+.nav-link:hover {
+    color: #ffc107 !important; /* Color amarillo al pasar el mouse */
+    text-decoration: underline;
+}
+
+/* Estilo para resaltar la ubicación */
+#btn-ubicacion {
+    background-color: #ffffff;
+    color: #007bff;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* Estilos para el Formulario de Administración */
+#form-admin {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Definición de la animación */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Clase que aplicaremos a las tarjetas */
+.profesor-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0; /* Empieza invisible hasta que arranca la animación */
+}
+
+/* Retrasos para que no aparezcan todas al mismo tiempo (efecto cascada) */
+.profesor-card:nth-child(1) { animation-delay: 0.1s; }
+.profesor-card:nth-child(2) { animation-delay: 0.2s; }
+.profesor-card:nth-child(3) { animation-delay: 0.3s; }
+.profesor-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Estilo del Esqueleto (Loading Skeleton) */
+.skeleton {
+    background: #e0e0e0;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 4px;
+    display: block;
+}
+
+/* Animación de pulso brillante */
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* Siluetas específicas dentro de la tarjeta */
+.skeleton-title { height: 24px; width: 70%; margin-bottom: 15px; }
+.skeleton-text { height: 16px; width: 90%; margin-bottom: 10px; }
+.skeleton-button { height: 38px; width: 100%; margin-top: 10px; }
+
+/* Estilos para que los inputs se vean más modernos */
+.form-control-lg {
+    font-size: 0.95rem;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.modal-content {
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.btn-primary {
+    background-color: #0066ff !important; /* Azul similar al de tu imagen */
+    border: none;
+    border-radius: 8px;
+}

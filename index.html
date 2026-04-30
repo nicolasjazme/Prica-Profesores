@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prica Profesores - Encuentra tu clase ideal</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="index.html">Prica Profesores</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Buscador</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="admin.html">Administración</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="profesor.html">Panel Profesor</a>
+        </li>
+      </ul>
+
+        <div id="menu-usuario">
+          <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#modalLogin">Ingresar</button>
+          <button class="btn btn-warning fw-bold text-dark" data-bs-toggle="modal" data-bs-target="#modalRegistro">Registrarse</button>
+        </div>
+      </>
+    </div>
+  </div>
+</nav>
+
+<section class="hero-section text-center mt-5">
+    <div class="container">
+        <h1 class="display-5 fw-bold text-primary">Busca profesores cerca de ti</h1>
+        <p class="text-muted">Utiliza el mapa para encontrar a los mejores docentes en tu área.</p>
+        
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-8">
+                <div id="map" style="height: 400px; width: 100%; border-radius: 15px; margin-bottom: 20px; z-index: 1;" class="shadow-sm border"></div>
+                
+                <div class="input-group mb-3 shadow-sm" style="border-radius: 10px; overflow: hidden;">
+                    <button class="btn btn-primary px-4 fw-bold" type="button" onclick="obtenerUbicacion()" title="Usar mi ubicación actual">
+                        📍 Usar GPS
+                    </button>
+                    <select class="form-select text-center bg-white" id="radio-busqueda" style="max-width: 180px;">
+                        <option value="5" selected>Radio: 5 km</option>
+                        <option value="10">Radio: 10 km</option>
+                        <option value="20">Radio: 20 km</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container my-5">
+    <h2 class="mb-4 text-center fw-bold">Profesores Disponibles</h2>
+    <div class="row" id="lista-profesores">
+        </div>
+</div>
+
+<div class="modal fade" id="modalRegistro" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header border-0 pb-0">
+        <div>
+            <h5 class="modal-title fw-bold">Crea una cuenta para continuar</h5>
+            <p class="text-muted mb-0 small">Para comunicarte con los profesores, necesitamos que te registres en nuestra base de datos.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-4">
+        <form id="form-registro">
+          <div class="mb-3">
+            <input type="text" id="reg-nombre" class="form-control form-control-lg bg-light" placeholder="Nombre completo" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" id="reg-correo" class="form-control form-control-lg bg-light" placeholder="Correo electrónico" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="reg-pass" class="form-control form-control-lg bg-light" placeholder="Contraseña" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-2">Registrarse y Contactar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalLogin" tabindex="-1" aria-labelledby="modalLoginLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header border-0 pb-0">
+        <div>
+          <h5 class="modal-title fw-bold" id="modalLoginLabel">Iniciar Sesión</h5>
+          <p class="text-muted small mb-0">Ingresa tus credenciales para continuar.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-4">
+        <form id="form-login">
+          <div class="mb-3">
+            <input type="email" id="login-correo" class="form-control form-control-lg bg-light" placeholder="Correo electrónico" required>
+          </div>
+          <div class="mb-3">
+            <input type="password" id="login-pass" class="form-control form-control-lg bg-light" placeholder="Contraseña" required>
+          </div>
+          <button type="submit" class="btn btn-outline-primary w-100 py-2 fw-bold mt-2">Ingresar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/index.js"></script>
+
+</body>
+</html>
