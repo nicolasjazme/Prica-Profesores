@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', function() {
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
         attribution: '&copy; OpenStreetMap &copy; CARTO'
     }).addTo(mapAdmin);
+
+    renderizarSolicitudes();   // Dibuja la tabla que hicimos antes
+    actualizarEstadisticas(); // Actualiza los números del panel superior
 });
 
 // 2. Función para convertir dirección en coordenadas (Geocodificación)
@@ -157,4 +160,29 @@ function cambiarEstadoSolicitud(idSolicitud, nuevoEstado) {
         // 5. Recargar la tabla instantáneamente
         renderizarSolicitudes(); 
     }
+}
+
+
+// ==========================================
+// LÓGICA DE ESTADÍSTICAS (PANEL SUPERIOR)
+// ==========================================
+function actualizarEstadisticas() {
+    // 1. Traer las listas desde la memoria (o listas vacías si no hay nada)
+    const usuarios = JSON.parse(localStorage.getItem('usuarios')) || [];
+    const profesores = JSON.parse(localStorage.getItem('profesores')) || [];
+    const solicitudes = JSON.parse(localStorage.getItem('solicitudes')) || [];
+
+    // 2. Contar cuántos elementos hay en cada lista (.length)
+    const cantidadAlumnos = usuarios.length;
+    const cantidadProfesores = profesores.length;
+    const cantidadSolicitudes = solicitudes.length;
+
+    // 3. Inyectar los números reales en el HTML
+    const panelAlumnos = document.getElementById('total-alumnos');
+    const panelProfesores = document.getElementById('total-profesores');
+    const panelSolicitudes = document.getElementById('total-solicitudes');
+
+    if (panelAlumnos) panelAlumnos.innerText = cantidadAlumnos;
+    if (panelProfesores) panelProfesores.innerText = cantidadProfesores;
+    if (panelSolicitudes) panelSolicitudes.innerText = cantidadSolicitudes;
 }

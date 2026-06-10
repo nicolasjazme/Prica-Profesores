@@ -2,64 +2,145 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Profesor - Prica Profesores</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-
 </head>
 <body class="bg-light">
 
-<nav class="navbar navbar-expand-lg navbar-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
   <div class="container-fluid">
-    <a class="navbar-brand" href="index.html">Prica Profesores</a>
+    <a class="navbar-brand fw-bold" href="index.html">Prica Profesores</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
     
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link" href="index.html">Buscador</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="admin.html">Administración</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="profesor.html">Panel Profesor</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Buscador</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Administración</a></li>
+        <li class="nav-item"><a class="nav-link active" href="profesor.html">Panel Profesor</a></li>
       </ul>
 
+      <div class="d-flex align-items-center">
         <div id="menu-usuario">
-        <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#modalLogin">Ingresar</button>
-        <button class="btn btn-warning fw-bold" data-bs-toggle="modal" data-bs-target="#modalRegistro">Registrarse</button>
+          <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#modalLogin">Ingresar</button>
+          <button class="btn btn-warning fw-bold text-dark" data-bs-toggle="modal" data-bs-target="#modalRegistro">Registrarse</button>
         </div>
       </div>
     </div>
   </div>
 </nav>
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card p-4 shadow-sm">
-                <h3>Reportar Clase</h3>
-                <p class="text-muted small">Esta información llegará directamente al administrador.</p>
+<div class="container mt-5 text-center" id="mensaje-login">
+    <div class="card shadow-sm border-0 p-5">
+        <h3 class="text-muted">🔒 Acceso Restringido</h3>
+        <p>Por favor, inicia sesión con tu cuenta de profesor para ver tu panel.</p>
+        <button class="btn btn-primary mt-3 mx-auto" data-bs-toggle="modal" data-bs-target="#modalLogin" style="max-width: 200px;">Iniciar Sesión</button>
+    </div>
+</div>
+
+<div class="container mt-5" id="panel-contenido" style="display: none;">
+    <h2 class="fw-bold text-primary mb-4" id="saludo-profesor">Bienvenido a tu Panel</h2>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card p-4 shadow-sm border-0 h-100">
+                <h4 class="fw-bold">Mis Alumnos (Aceptados)</h4>
+                <p class="text-muted small">Alumnos con los que tienes clases pendientes.</p>
+                <ul class="list-group mt-2" id="lista-mis-alumnos">
+                    </ul>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card p-4 shadow-sm border-0 h-100">
+                <h4 class="fw-bold">Reportar Clase Finalizada</h4>
                 <hr>
-                <form>
+                <form id="form-resumen">
                     <div class="mb-3">
-                        <label>¿Cuántas clases realizaste hoy?</label>
-                        <input type="number" class="form-control" required>
+                        <label class="form-label">Seleccionar Alumno</label>
+                        <select class="form-select bg-light" id="select-alumno" required>
+                            <option value="">Elige un alumno...</option>
+                        </select>
                     </div>
                     <div class="mb-3">
-                        <label>Resumen de la clase</label>
-                        <textarea class="form-control" rows="4" placeholder="Ej: Se trabajó en el refuerzo de cálculo diferencial con el alumno X." required></textarea>
+                        <label class="form-label">Fecha de la clase</label>
+                        <input type="date" class="form-control bg-light" id="fecha-clase" required>
                     </div>
-                    <button class="btn btn-primary w-100">Enviar Reporte</button>
+                    <div class="mb-3">
+                        <label class="form-label">Resumen de lo enseñado</label>
+                        <textarea class="form-control bg-light" id="resumen-clase" rows="3" placeholder="Ej: Vimos álgebra básica y dejamos tarea..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 fw-bold">Guardar Resumen</button>
                 </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-2">
+        <div class="col-12 mb-5">
+            <div class="card p-4 shadow-sm border-0">
+                <h4 class="fw-bold">Historial de Clases</h4>
+                <div class="table-responsive mt-3">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Alumno</th>
+                                <th>Resumen de la Sesión</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-resumenes">
+                            </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
+<div class="modal fade" id="modalRegistro" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header border-0 pb-0">
+        <div>
+            <h5 class="modal-title fw-bold">Crear Cuenta</h5>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-4">
+        <form id="form-registro">
+          <div class="mb-3"><input type="text" id="reg-nombre" class="form-control form-control-lg bg-light" placeholder="Nombre completo" required></div>
+          <div class="mb-3"><input type="email" id="reg-correo" class="form-control form-control-lg bg-light" placeholder="Correo electrónico" required></div>
+          <div class="mb-3"><input type="password" id="reg-pass" class="form-control form-control-lg bg-light" placeholder="Contraseña" required></div>
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mt-2">Registrarse</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalLogin" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content shadow-lg border-0">
+      <div class="modal-header border-0 pb-0">
+        <div><h5 class="modal-title fw-bold">Iniciar Sesión</h5></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-4">
+        <form id="form-login">
+          <div class="mb-3"><input type="email" id="login-correo" class="form-control form-control-lg bg-light" placeholder="Correo electrónico" required></div>
+          <div class="mb-3"><input type="password" id="login-pass" class="form-control form-control-lg bg-light" placeholder="Contraseña" required></div>
+          <button type="submit" class="btn btn-outline-primary w-100 py-2 fw-bold mt-2">Ingresar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/profesor.js"></script>
 </body>
 </html>
