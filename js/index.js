@@ -33,16 +33,23 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // D. Simular un pequeño retraso de carga (1.5 segundos) para mostrar datos
-    setTimeout(() => {
-        const profesoresGuardados = JSON.parse(localStorage.getItem('profesores')) || [];
+    setTimeout(async () => {
+    try {
+        const respuesta = await fetch('http://localhost:3000/api/profesores');
+        const profesoresGuardados = await respuesta.json();
         
+        const contenedor = document.getElementById('lista-profesores');
         if (contenedor) {
             renderizarProfesores(contenedor, profesoresGuardados);
         }
         if (map) {
             renderizarMapaConProfesores(profesoresGuardados);
         }
-    }, 1500);
+    } catch (error) {
+        console.error("Error al conectar con la base de datos:", error);
+        document.getElementById('lista-profesores').innerHTML = '<p class="text-center text-danger">Error al cargar profesores desde la nube.</p>';
+    }
+}, 1000);
 });
 
 // ==========================================
@@ -256,23 +263,19 @@ function cerrarSesion() {
     window.location.reload(); // Recarga la página para mostrar "Ingresar/Registrarse"
 }
 
-function contactarProfesor(profesorId, profesorNombre) {
-    // Verificamos si hay un usuario logueado
+async function contactarProfesor(profesorId, profesorNombre) {
     const usuarioActivo = JSON.parse(localStorage.getItem('usuarioActivo'));
 
     if (!usuarioActivo) {
-        // Si no está logueado, abrimos el modal de registro automáticamente
         const modalElement = document.getElementById('modalRegistro');
         if (modalElement) {
             const modalInstance = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
             modalInstance.show();
         }
-        return; // Detenemos la función aquí
+        return;
     }
 
-    // Si está logueado, creamos la solicitud de clase
     const nuevaSolicitud = {
-        idSolicitud: Date.now(),
         profesorId: profesorId,
         profesorNombre: profesorNombre,
         alumnoId: usuarioActivo.id,
@@ -282,11 +285,19 @@ function contactarProfesor(profesorId, profesorNombre) {
         estado: 'Pendiente'
     };
 
-    // Guardamos la solicitud en el LocalStorage
-    let solicitudes = JSON.parse(localStorage.getItem('solicitudes')) || [];
-    solicitudes.push(nuevaSolicitud);
-    localStorage.setItem('solicitudes', JSON.stringify(solicitudes));
+    try {
+        // Enviar la solicitud a MongoDB
+        const respuesta = await fetch('http://localhost:3000/api/solicitudes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nuevaSolicitud)
+        });
 
-    // Mostramos mensaje de éxito
-    alert(`¡Solicitud enviada con éxito!\nHemos registrado tu interés en tomar clases con ${profesorNombre}. Pronto nos contactaremos a ${usuarioActivo.correo}.`);
+        if (respuesta.ok) {
+            alert(`¡Solicitud enviada con éxito!\nHemos registrado tu interés en tomar clases con ${profesorNombre}. Pronto nos contactaremos a ${usuarioActivo.correo}.`);
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Hubo un error al enviar la solicitud al servidor.");
+    }
 }
